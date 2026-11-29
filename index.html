@@ -179,37 +179,8 @@
 
           <!-- Círculo Roxo Sólido Central -->
           <div class="relative w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-gradient-to-tr from-violetMain via-violetGlow to-purple-400 p-1 shadow-[0_0_60px_rgba(147,51,234,0.45)] flex items-end justify-center overflow-hidden">
-            <!-- Avatar SVG Estilizado em Alto Contraste P&B -->
-            <svg viewBox="0 0 240 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="hoodieGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#F4F4F6"/>
-                  <stop offset="100%" stop-color="#A1A1AA"/>
-                </linearGradient>
-                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#3F3F46"/>
-                  <stop offset="100%" stop-color="#18181B"/>
-                </linearGradient>
-              </defs>
-              <circle cx="120" cy="120" r="118" fill="none"/>
-              <path d="M68 105 C65 55, 175 55, 172 105 C176 135, 165 155, 155 160 L85 160 C75 155, 64 135, 68 105 Z" fill="#121217"/>
-              <path d="M48 240 C52 182, 82 166, 120 166 C158 166, 188 182, 192 240 Z" fill="url(#hoodieGrad)"/>
-              <path d="M88 168 Q120 194 152 168 Q144 156 120 160 Q96 156 88 168 Z" fill="#D4D4D8"/>
-              <line x1="106" y1="184" x2="104" y2="216" stroke="#71717A" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="134" y1="184" x2="136" y2="216" stroke="#71717A" stroke-width="2.5" stroke-linecap="round"/>
-              <rect x="107" y="138" width="26" height="32" rx="10" fill="#27272A"/>
-              <path d="M88 96 C88 68, 152 68, 152 96 C152 128, 138 146, 120 146 C102 146, 88 128, 88 96 Z" fill="url(#skinGrad)"/>
-              <rect x="94" y="96" width="22" height="13" rx="3" fill="#0B0B0F" stroke="#E4E4E7" stroke-width="2"/>
-              <rect x="124" y="96" width="22" height="13" rx="3" fill="#0B0B0F" stroke="#E4E4E7" stroke-width="2"/>
-              <line x1="116" y1="101" x2="124" y2="101" stroke="#E4E4E7" stroke-width="2"/>
-              <line x1="98" y1="105" x2="105" y2="99" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="128" y1="105" x2="135" y2="99" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M82 98 C82 54, 158 54, 158 98" fill="none" stroke="#F4F4F6" stroke-width="6" stroke-linecap="round"/>
-              <rect x="75" y="86" width="13" height="28" rx="6" fill="#F4F4F6"/>
-              <rect x="152" y="86" width="13" height="28" rx="6" fill="#F4F4F6"/>
-              <circle cx="81.5" cy="100" r="3" fill="#9333EA"/>
-              <circle cx="158.5" cy="100" r="3" fill="#9333EA"/>
-            </svg>
+            <!-- foto portfolio -->
+            <img src="236220169.png" alt="Letícia de Aguiar Queiroz" class="w-full h-full object-cover rounded-full" />
           </div>
         </div>
 
@@ -850,7 +821,8 @@
           'Produção científica estruturada e formatada em LaTeX (Overleaf) seguindo os padrões da Sociedade Brasileira de Computação (sbc.bst).'
         ],
         stack: ['Projeto LTD', 'LaTeX (SBC)', 'Inclusão Digital', 'Metodologia Prática'],
-        repo: 'https://github.com/leticiaqueiroz187'
+        repo: repo: 'https://lattes.cnpq.br/3826654272960886',
+        btnLabel: 'Ver Currículo Lattes ↗'
       },
       ic: {
         badge: 'PIBIC/PIBICIT • Iniciação Científica',
@@ -898,7 +870,7 @@
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between">
           <a href="${item.repo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violetMain hover:bg-violetGlow text-white text-xs font-semibold uppercase tracking-wider transition-colors">
-            Acessar no GitHub ↗
+          ${item.btnLabel || 'Acessar no GitHub ↗'}
           </a>
           <button onclick="closeModal()" class="text-xs font-mono text-zinc-400 hover:text-white">Fechar [ESC]</button>
         </div>
