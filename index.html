@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Letícia Queiroz | DevSecOps, Back-end & Cloud</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0F',
+            surface: '#13131A',
+            surfaceHover: '#1A1A24',
+            violetMain: '#9333EA',
+            violetGlow: '#A855F7',
+            violetFooter: '#8B5CF6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'spin-slow': 'spin 24s linear infinite',
+            'spin-reverse': 'spin 18s linear infinite reverse',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0B0F;
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+
+    /* Anéis orbitais inspirados na primeira referência */
+    .orbital-ring {
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 9999px;
+      position: absolute;
+      pointer-events: none;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272734;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9333EA;
+    }
+
+    /* Efeito de gradiente atmosférico inspirado na segunda referência */
+    .hero-atmosphere {
+      background: radial-gradient(circle at 50% 35%, rgba(147, 51, 234, 0.16) 0%, rgba(11, 11, 15, 0) 65%);
+    }
+
+    .card-vertical-overlay {
+      background: linear-gradient(180deg, rgba(11,11,15,0.15) 0%, rgba(11,11,15,0.75) 60%, rgba(11,11,15,0.98) 100%);
+    }
+
+    /* Cursor piscante do terminal */
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violetMain selection:text-white">
+
+  <!-- 1) NAVEGAÇÃO FIXA MINIMALISTA -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-sm bg-violetGlow group-hover:rotate-45 transition-transform"></span>
+        <span class="font-display font-bold tracking-wider text-lg text-white">LETÍCIA<span class="text-violetGlow">.DEV</span></span>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.2em] uppercase text-zinc-400">
+        <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>
+        <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
+        <a href="#stack" class="hover:text-white transition-colors">Stack</a>
+        <a href="#pesquisa" class="hover:text-white transition-colors">Journal</a>
+        <a href="#terminal" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Terminal
+        </a>
+        <a href="#contato" class="hover:text-white transition-colors">Contato</a>
+      </nav>
+
+      <!-- CTA + Mobile Button -->
+      <div class="flex items-center gap-3">
+        <a href="#contato" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-obsidian bg-white hover:bg-violetGlow hover:text-white rounded-md transition-all duration-300">
+          Conectar
+        </a>
+        <button id="mobileMenuBtn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-lg bg-surface border border-white/10 text-zinc-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-b border-white/10 px-6 py-5 space-y-4">
+      <a href="#sobre" class="block text-xs font-semibold tracking-widest uppercase text-zinc-300 hover:text-violetGlow">Sobre</a>
+      <a href="#projetos" class="block text-xs font-semibold tracking-widest uppercase text-zinc-300 hover:text-violetGlow">Projetos</a>
+      <a href="#stack" class="block text-xs font-semibold tracking-widest uppercase text-zinc-300 hover:text-violetGlow">Stack</a>
+      <a href="#pesquisa" class="block text-xs font-semibold tracking-widest uppercase text-zinc-300 hover:text-violetGlow">Journal</a>
+      <a href="#terminal" class="block text-xs font-semibold tracking-widest uppercase text-zinc-300 hover:text-violetGlow">Terminal CachyOS</a>
+      <a href="#contato" class="block text-xs font-semibold tracking-widest uppercase text-violetGlow">Contato</a>
+    </div>
+  </header>
+
+  <!-- 2) HERO SECTION ASSIMÉTRICA COM CÍRCULO ROXO & ÓRBITAS -->
+  <section id="sobre" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-atmosphere overflow-hidden">
+    <!-- Texto vertical decorativo inspirado na Ref 1 -->
+    <div class="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 -rotate-90 origin-center items-center gap-3 pointer-events-none z-20">
+      <span class="text-[11px] font-mono tracking-[0.35em] text-zinc-500 uppercase">DEVSECOPS • BACK-END</span>
+      <span class="w-8 h-[1px] bg-violetGlow/50"></span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Coluna Esquerda: Título Geométrico & Status -->
+        <div class="lg:col-span-5 space-y-6 text-center lg:text-left order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-violetGlow/30 text-xs font-mono text-violetGlow">
+            <span class="w-2 h-2 rounded-full bg-violetGlow animate-ping"></span>
+            <span>ADS 3º Semestre • Faci Wyden</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-5xl tracking-tight leading-[1.12] text-white">
+            Engenheira de Software <span class="text-violetGlow">Back-end, Cloud & DevSecOps</span> em formação.
+          </h1>
+
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg mx-auto lg:mx-0">
+            Estudante de Análise e Desenvolvimento de Sistemas (<strong class="text-white font-medium">Faci Wyden • Belém</strong>), construindo APIs seguras, infraestrutura conteinerizada e sistemas distribuídos.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#projetos" class="px-6 py-3.5 rounded-lg bg-violetMain hover:bg-violetGlow text-white font-semibold text-xs uppercase tracking-widest shadow-lg shadow-violetMain/25 transition-all">
+              Explorar Projetos
+            </a>
+            <a href="https://github.com/leticiaqueiroz187" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 text-zinc-200 font-mono text-xs flex items-center gap-2 transition-all">
+              <svg class="w-4 h-4 text-violetGlow" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Central: Avatar/Ilustração em Círculo Roxo Vibrante + Órbita (Ref 1) -->
+        <div class="lg:col-span-4 flex justify-center items-center relative py-6 order-1 lg:order-2">
+          <!-- Anel Orbital Externo -->
+          <div class="w-72 h-72 sm:w-80 sm:h-80 orbital-ring animate-spin-slow flex items-center justify-center">
+            <span class="w-3 h-3 rounded-full bg-violetGlow shadow-[0_0_12px_#A855F7] -translate-y-36 sm:-translate-y-40"></span>
+          </div>
+          <!-- Anel Orbital Inclinado -->
+          <div class="w-80 h-44 sm:w-96 sm:h-52 orbital-ring -rotate-12 border-violetGlow/40"></div>
+
+          <!-- Círculo Roxo Sólido Central -->
+          <div class="relative w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-gradient-to-tr from-violetMain via-violetGlow to-purple-400 p-1 shadow-[0_0_60px_rgba(147,51,234,0.45)] flex items-end justify-center overflow-hidden">
+            <!-- Avatar SVG Estilizado em Alto Contraste P&B -->
+            <svg viewBox="0 0 240 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hoodieGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F4F4F6"/>
+                  <stop offset="100%" stop-color="#A1A1AA"/>
+                </linearGradient>
+                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3F3F46"/>
+                  <stop offset="100%" stop-color="#18181B"/>
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="120" r="118" fill="none"/>
+              <path d="M68 105 C65 55, 175 55, 172 105 C176 135, 165 155, 155 160 L85 160 C75 155, 64 135, 68 105 Z" fill="#121217"/>
+              <path d="M48 240 C52 182, 82 166, 120 166 C158 166, 188 182, 192 240 Z" fill="url(#hoodieGrad)"/>
+              <path d="M88 168 Q120 194 152 168 Q144 156 120 160 Q96 156 88 168 Z" fill="#D4D4D8"/>
+              <line x1="106" y1="184" x2="104" y2="216" stroke="#71717A" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="134" y1="184" x2="136" y2="216" stroke="#71717A" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="107" y="138" width="26" height="32" rx="10" fill="#27272A"/>
+              <path d="M88 96 C88 68, 152 68, 152 96 C152 128, 138 146, 120 146 C102 146, 88 128, 88 96 Z" fill="url(#skinGrad)"/>
+              <rect x="94" y="96" width="22" height="13" rx="3" fill="#0B0B0F" stroke="#E4E4E7" stroke-width="2"/>
+              <rect x="124" y="96" width="22" height="13" rx="3" fill="#0B0B0F" stroke="#E4E4E7" stroke-width="2"/>
+              <line x1="116" y1="101" x2="124" y2="101" stroke="#E4E4E7" stroke-width="2"/>
+              <line x1="98" y1="105" x2="105" y2="99" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="128" y1="105" x2="135" y2="99" stroke="#A855F7" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M82 98 C82 54, 158 54, 158 98" fill="none" stroke="#F4F4F6" stroke-width="6" stroke-linecap="round"/>
+              <rect x="75" y="86" width="13" height="28" rx="6" fill="#F4F4F6"/>
+              <rect x="152" y="86" width="13" height="28" rx="6" fill="#F4F4F6"/>
+              <circle cx="81.5" cy="100" r="3" fill="#9333EA"/>
+              <circle cx="158.5" cy="100" r="3" fill="#9333EA"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Badge Edition + Briefing Técnico (Ref 1) -->
+        <div class="lg:col-span-3 space-y-6 text-center lg:text-left order-3">
+          <div class="inline-block border border-white/20 px-4 py-2 rounded-md bg-surface/60 backdrop-blur-sm">
+            <span class="block text-[10px] font-mono tracking-[0.25em] text-zinc-400 uppercase">PORTFOLIO EDITION</span>
+            <span class="font-display font-bold text-xl text-white tracking-wider">2026 • BELÉM</span>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="font-display font-semibold text-base uppercase tracking-wider text-white">
+              Letícia de Aguiar Queiroz
+            </h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Foco em APIs RESTful com Java 21 & Spring Boot, pipelines automatizados com scan de vulnerabilidades (Trivy), orquestração Docker e redes Hyperledger Besu em ambiente Linux CachyOS.
+            </p>
+          </div>
+
+          <!-- Links rápidos sociais -->
+          <div class="flex items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="https://github.com/leticiaqueiroz187" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-zinc-300 hover:text-violetGlow transition-colors">
+              <span>@leticiaqueiroz187</span>
+            </a>
+            <span class="text-zinc-700">|</span>
+            <span class="text-xs font-mono text-zinc-400">Belém, PA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Métricas Reais -->
+      <div class="mt-16 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+        <div class="p-5 rounded-xl bg-surface/40 border border-white/5">
+          <div class="font-display font-bold text-3xl sm:text-4xl text-white">
+            <span class="text-violetGlow">3º</span>
+          </div>
+          <p class="mt-1.5 text-xs font-mono uppercase tracking-widest text-zinc-400">Semestre ADS • Faci Wyden</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-surface/40 border border-white/5">
+          <div class="font-display font-bold text-3xl sm:text-4xl text-white">
+            <span class="text-violetGlow">4+</span>
+          </div>
+          <p class="mt-1.5 text-xs font-mono uppercase tracking-widest text-zinc-400">Projetos Full-Stack & APIs</p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-surface/40 border border-white/5">
+          <div class="font-display font-bold text-3xl sm:text-4xl text-white">
+            <span class="text-violetGlow">100%</span>
+          </div>
+          <p class="mt-1.5 text-xs font-mono uppercase tracking-widest text-zinc-400">Foco em DevSecOps & Cloud</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) SEÇÃO 'PROJETOS EM DESTAQUE' (4 Cards Verticais Atmosféricos com Modal Detalhado) -->
+  <section id="projetos" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-violetGlow">Explore o Código</span>
+        <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-white">Projetos em Destaque</h2>
+        <p class="mt-3 text-sm text-zinc-400">
+          Clique em qualquer card para inspecionar a arquitetura de sistema, pipeline DevSecOps e decisões técnicas de cada entrega.
+        </p>
+      </div>
+
+      <!-- Grid de 4 Cards Verticais -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1: WydenCoin -->
+        <article onclick="openProjectModal('wydencoin')" class="group cursor-pointer relative h-[440px] rounded-2xl overflow-hidden border border-white/10 hover:border-violetGlow/60 transition-all duration-500 flex flex-col justify-end p-6 shadow-xl">
+          <div class="absolute inset-0 bg-gradient-to-br from-purple-950 via-[#18122B] to-obsidian group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-full h-full opacity-45" viewBox="0 0 300 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="140" r="85" stroke="#A855F7" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <circle cx="150" cy="140" r="55" stroke="#9333EA" stroke-width="2"/>
+              <polygon points="150,95 190,118 190,162 150,185 110,162 110,118" stroke="#E9D5FF" stroke-width="1.5" fill="rgba(147,51,234,0.18)"/>
+              <line x1="150" y1="95" x2="150" y2="185" stroke="#A855F7" stroke-width="1"/>
+              <line x1="110" y1="118" x2="190" y2="162" stroke="#A855F7" stroke-width="1"/>
+              <line x1="190" y1="118" x2="110" y2="162" stroke="#A855F7" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="absolute inset-0 card-vertical-overlay"></div>
+
+          <div class="relative z-10 space-y-2.5 text-center">
+            <span class="inline-block px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-widest bg-violetMain/30 text-violetGlow border border-violetGlow/30">
+              Blockchain & Infra
+            </span>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-violetGlow transition-colors">WydenCoin</h3>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-300 leading-relaxed">
+              Hyperledger Besu • Node.js • Grafana • Docker
+            </p>
+            <div class="pt-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 group-hover:translate-x-1 transition-transform">
+                Ver Arquitetura <span>→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Gestão Comercial API -->
+        <article onclick="openProjectModal('gestao')" class="group cursor-pointer relative h-[440px] rounded-2xl overflow-hidden border border-white/10 hover:border-violetGlow/60 transition-all duration-500 flex flex-col justify-end p-6 shadow-xl">
+          <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-[#191627] to-obsidian group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-full h-full opacity-40" viewBox="0 0 300 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="65" y="75" width="170" height="36" rx="6" stroke="#A855F7" stroke-width="1.5" fill="rgba(147,51,234,0.1)"/>
+              <rect x="65" y="128" width="170" height="36" rx="6" stroke="#818CF8" stroke-width="1.5" fill="rgba(99,102,241,0.1)"/>
+              <rect x="65" y="181" width="170" height="36" rx="6" stroke="#34D399" stroke-width="1.5" fill="rgba(52,211,153,0.1)"/>
+              <circle cx="85" cy="93" r="4" fill="#A855F7"/>
+              <circle cx="85" cy="146" r="4" fill="#818CF8"/>
+              <circle cx="85" cy="199" r="4" fill="#34D399"/>
+              <path d="M150 217 L150 255" stroke="#A855F7" stroke-width="1.5" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <div class="absolute inset-0 card-vertical-overlay"></div>
+
+          <div class="relative z-10 space-y-2.5 text-center">
+            <span class="inline-block px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-widest bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              Java 21 & DevSecOps
+            </span>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-violetGlow transition-colors">Gestão Comercial API</h3>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-300 leading-relaxed">
+              Java 21 • Spring Boot • Spring Security • JWT • PostgreSQL 16
+            </p>
+            <div class="pt-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 group-hover:translate-x-1 transition-transform">
+                Ver Arquitetura <span>→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Doce Encanto -->
+        <article onclick="openProjectModal('doceencanto')" class="group cursor-pointer relative h-[440px] rounded-2xl overflow-hidden border border-white/10 hover:border-violetGlow/60 transition-all duration-500 flex flex-col justify-end p-6 shadow-xl">
+          <div class="absolute inset-0 bg-gradient-to-br from-fuchsia-950 via-[#1E1326] to-obsidian group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-full h-full opacity-40" viewBox="0 0 300 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="55" y="70" width="190" height="130" rx="12" stroke="#E879F9" stroke-width="1.5" fill="rgba(232,121,249,0.08)"/>
+              <line x1="55" y1="95" x2="245" y2="95" stroke="#E879F9" stroke-width="1"/>
+              <circle cx="72" cy="82" r="3" fill="#F472B6"/>
+              <circle cx="84" cy="82" r="3" fill="#C084FC"/>
+              <circle cx="96" cy="82" r="3" fill="#818CF8"/>
+              <rect x="75" y="112" width="65" height="65" rx="8" fill="rgba(168,85,247,0.2)"/>
+              <rect x="152" y="112" width="72" height="14" rx="4" fill="rgba(255,255,255,0.2)"/>
+              <rect x="152" y="136" width="52" height="10" rx="4" fill="rgba(255,255,255,0.12)"/>
+              <rect x="152" y="158" width="60" height="19" rx="5" fill="#9333EA"/>
+            </svg>
+          </div>
+          <div class="absolute inset-0 card-vertical-overlay"></div>
+
+          <div class="relative z-10 space-y-2.5 text-center">
+            <span class="inline-block px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-widest bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30">
+              Engenharia de Software
+            </span>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-violetGlow transition-colors">Doce Encanto</h3>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-300 leading-relaxed">
+              Full-Stack Web • Modelagem UML • Kanban
+            </p>
+            <div class="pt-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 group-hover:translate-x-1 transition-transform">
+                Ver Arquitetura <span>→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Lab Python & Automação Linux -->
+        <article onclick="openProjectModal('labpython')" class="group cursor-pointer relative h-[440px] rounded-2xl overflow-hidden border border-white/10 hover:border-violetGlow/60 transition-all duration-500 flex flex-col justify-end p-6 shadow-xl">
+          <div class="absolute inset-0 bg-gradient-to-br from-indigo-950 via-[#141629] to-obsidian group-hover:scale-105 transition-transform duration-700">
+            <svg class="w-full h-full opacity-45" viewBox="0 0 300 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M90 120 L65 145 L90 170" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M210 120 L235 145 L210 170" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="165" y1="105" x2="135" y2="185" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="150" cy="145" r="78" stroke="rgba(168,85,247,0.25)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="absolute inset-0 card-vertical-overlay"></div>
+
+          <div class="relative z-10 space-y-2.5 text-center">
+            <span class="inline-block px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-widest bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              Automação & Dados
+            </span>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-violetGlow transition-colors">Lab Python & Linux</h3>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-300 leading-relaxed">
+              Python • Ruff • Shell Script • Linux (CachyOS)
+            </p>
+            <div class="pt-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 group-hover:translate-x-1 transition-transform">
+                Ver Arquitetura <span>→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) SEÇÃO 'STACK INTERATIVA' COM FILTROS FUNCIONAIS -->
+  <section id="stack" class="py-24 bg-surface/50 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-violetGlow">Ecossistema Técnico</span>
+          <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-white">Stack Tecnológica Interativa</h2>
+        </div>
+
+        <!-- Filtros Interativos -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtro de Tecnologias">
+          <button class="stack-filter active px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-violetMain text-white transition-all" data-filter="all">
+            Todas
+          </button>
+          <button class="stack-filter px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-surface border border-white/10 text-zinc-400 hover:text-white transition-all" data-filter="backend">
+            Back-end
+          </button>
+          <button class="stack-filter px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-surface border border-white/10 text-zinc-400 hover:text-white transition-all" data-filter="devsecops">
+            DevSecOps
+          </button>
+          <button class="stack-filter px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-surface border border-white/10 text-zinc-400 hover:text-white transition-all" data-filter="cloud">
+            Cloud & Infra
+          </button>
+          <button class="stack-filter px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-surface border border-white/10 text-zinc-400 hover:text-white transition-all" data-filter="frontend">
+            Front-end
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Card Narrativo Sobre a Letícia -->
+        <div class="lg:col-span-4 p-7 rounded-2xl bg-obsidian border border-white/10 space-y-5 relative overflow-hidden">
+          <div class="w-12 h-12 rounded-xl bg-violetMain/15 border border-violetGlow/30 flex items-center justify-center text-violetGlow">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white">Segurança desde o primeiro commit</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Minha abordagem une o desenvolvimento de APIs de alta integridade com práticas modernas de <strong class="text-zinc-200">DevSecOps</strong>. Da conteinerização enxuta com Docker à varredura automatizada de vulnerabilidades com Trivy em pipelines GitHub Actions, busco construir sistemas auditáveis e escaláveis.
+          </p>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Usuária diária de ambiente <strong class="text-violetGlow">Linux (CachyOS)</strong>, também atuo em pesquisa acadêmica sobre redes blockchain permissionadas (<strong class="text-zinc-200">Hyperledger Besu</strong>) e impacto social através do letramento digital.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-400">
+            <span class="px-2.5 py-1 rounded bg-surface border border-white/5">CachyOS Linux</span>
+            <span class="px-2.5 py-1 rounded bg-surface border border-white/5">Security by Design</span>
+          </div>
+        </div>
+
+        <!-- Grid de Badges Interativos das Tecnologias Reais -->
+        <div id="techGrid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <!-- Preenchido via JS para filtragem suave -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) SEÇÃO 'THE JOURNAL' (Artigos & Pesquisa Científica com Modal de Leitura Completa) -->
+  <section id="pesquisa" class="py-24 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-violetGlow">The Journal</span>
+        <h2 class="mt-2 font-display font-bold text-3xl sm:text-4xl text-white">Artigos & Pesquisa</h2>
+        <p class="mt-3 text-sm text-zinc-400">
+          Produção acadêmica, extensão tecnológica e pesquisa aplicada em inclusão digital e sistemas distribuídos.
+        </p>
+      </div>
+
+      <!-- Layout de 2 colunas editorial -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- Artigo 1: Letramento Digital na Prática (Projeto LTD) -->
+        <article class="group flex flex-col">
+          <div class="relative h-60 rounded-xl overflow-hidden border border-white/10 bg-obsidian mb-6">
+            <div class="w-full h-full bg-gradient-to-tr from-violet-950 via-obsidian to-purple-900/40 flex items-center justify-center p-6 group-hover:scale-105 transition-transform duration-500">
+              <svg class="w-40 h-40 opacity-80" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="65" stroke="#A855F7" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="42" stroke="#F4F4F6" stroke-width="1" stroke-dasharray="3 3"/>
+                <path d="M70 100 H130 M100 70 V130" stroke="#9333EA" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="8" fill="#A855F7"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="text-center px-2 space-y-3">
+            <time class="block text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500">PROJETO LTD • EXTENSÃO & IMPACTO SOCIAL</time>
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-violetGlow transition-colors">
+              Letramento Digital na Prática (Projeto LTD)
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Relato técnico e pedagógico sobre o ensino de computação introdutória e inclusão digital em laboratório.
+            </p>
+            <button onclick="openArticleModal('letramento')" class="pt-2 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-violetGlow hover:text-white transition-colors">
+              Ler Resumo Científico <span>→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Artigo 2: Arquiteturas Descentralizadas & Segurança (PIBIC/PIBICIT) -->
+        <article class="group flex flex-col">
+          <div class="relative h-60 rounded-xl overflow-hidden border border-white/10 bg-obsidian mb-6">
+            <div class="w-full h-full bg-gradient-to-tl from-indigo-950 via-obsidian to-violet-900/40 flex items-center justify-center p-6 group-hover:scale-105 transition-transform duration-500">
+              <svg class="w-40 h-40 opacity-80" viewBox="0 0 200 200" fill="none">
+                <rect x="45" y="45" width="45" height="45" rx="6" stroke="#A855F7" stroke-width="1.5"/>
+                <rect x="110" y="45" width="45" height="45" rx="6" stroke="#F4F4F6" stroke-width="1.5"/>
+                <rect x="45" y="110" width="45" height="45" rx="6" stroke="#F4F4F6" stroke-width="1.5"/>
+                <rect x="110" y="110" width="45" height="45" rx="6" stroke="#A855F7" stroke-width="1.5"/>
+                <line x1="90" y1="67" x2="110" y2="67" stroke="#A855F7" stroke-width="2"/>
+                <line x1="90" y1="132" x2="110" y2="132" stroke="#A855F7" stroke-width="2"/>
+                <line x1="67" y1="90" x2="67" y2="110" stroke="#A855F7" stroke-width="2"/>
+                <line x1="132" y1="90" x2="132" y2="110" stroke="#A855F7" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="text-center px-2 space-y-3">
+            <time class="block text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500">PIBIC/PIBICIT • INICIAÇÃO CIENTÍFICA</time>
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-violetGlow transition-colors">
+              Arquiteturas Descentralizadas & Segurança (PIBIC/PIBICIT)
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Investigação sobre infraestrutura distribuída, segurança de dados e aplicações acadêmicas em blockchain.
+            </p>
+            <button onclick="openArticleModal('ic')" class="pt-2 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-violetGlow hover:text-white transition-colors">
+              Ler Resumo Científico <span>→</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) TERMINAL INTERATIVO SIMULADO (ESTILO CACHYOS / BASH) -->
+  <section id="terminal" class="py-24 bg-surface/40 border-t border-white/5 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-violetGlow">Interactive Shell</span>
+        <h2 class="mt-2 font-display font-bold text-3xl text-white">CachyOS Terminal</h2>
+        <p class="mt-2 text-sm text-zinc-400">
+          Explore meu perfil diretamente via linha de comando. Experimente clicar nos atalhos ou digitar <code class="text-violetGlow font-mono">help</code>.
+        </p>
+      </div>
+
+      <!-- Janela do Terminal -->
+      <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#09090D] shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
+        <!-- Barra Superior Estilo Arch/CachyOS -->
+        <div class="bg-[#14141D] px-4 py-3 border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-3 text-xs font-mono text-zinc-400">leticia@cachyos: ~</span>
+          </div>
+          <span class="text-[11px] font-mono text-violetGlow hidden sm:inline">zsh • kernel 6.x-cachyos</span>
+        </div>
+
+        <!-- Barra de Comandos Rápidos -->
+        <div class="bg-[#0E0E14] px-4 py-2.5 border-b border-white/5 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-mono text-zinc-500 mr-1">Comandos:</span>
+          <button type="button" onclick="runQuickCommand('help')" class="px-2.5 py-1 rounded bg-surface hover:bg-violetMain/30 border border-white/10 text-xs font-mono text-zinc-300 transition-colors">help</button>
+          <button type="button" onclick="runQuickCommand('whoami')" class="px-2.5 py-1 rounded bg-surface hover:bg-violetMain/30 border border-white/10 text-xs font-mono text-zinc-300 transition-colors">whoami</button>
+          <button type="button" onclick="runQuickCommand('stack')" class="px-2.5 py-1 rounded bg-surface hover:bg-violetMain/30 border border-white/10 text-xs font-mono text-zinc-300 transition-colors">stack</button>
+          <button type="button" onclick="runQuickCommand('projects')" class="px-2.5 py-1 rounded bg-surface hover:bg-violetMain/30 border border-white/10 text-xs font-mono text-zinc-300 transition-colors">projects</button>
+          <button type="button" onclick="runQuickCommand('security')" class="px-2.5 py-1 rounded bg-surface hover:bg-violetMain/30 border border-white/10 text-xs font-mono text-zinc-300 transition-colors">security</button>
+          <button type="button" onclick="runQuickCommand('neofetch')" class="px-2.5 py-1 rounded bg-surface hover:bg-violetMain/30 border border-white/10 text-xs font-mono text-zinc-300 transition-colors">neofetch</button>
+          <button type="button" onclick="runQuickCommand('contact')" class="px-2.5 py-1 rounded bg-surface hover:bg-violetMain/30 border border-white/10 text-xs font-mono text-zinc-300 transition-colors">contact</button>
+          <button type="button" onclick="runQuickCommand('<script>alert(\'XSS\')</script>')" class="px-2.5 py-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/30 text-xs font-mono text-emerald-300 transition-colors" title="Testar neutralização XSS">test-xss</button>
+          <button type="button" onclick="runQuickCommand('clear')" class="px-2.5 py-1 rounded bg-surface hover:bg-rose-500/20 border border-white/10 text-xs font-mono text-zinc-400 transition-colors">clear</button>
+        </div>
+
+        <!-- Área de Output do Terminal -->
+        <div id="terminalOutput" onclick="document.getElementById('terminalInput').focus()" class="p-5 h-80 overflow-y-auto font-mono text-xs sm:text-sm space-y-2 text-zinc-300 cursor-text">
+          <div class="text-violetGlow">
+            Bem-vindo ao ambiente interativo de Letícia de Aguiar Queiroz (CachyOS Linux x86_64).
+          </div>
+          <div class="text-zinc-400">
+            Digite <span class="text-white font-semibold">'help'</span> para listar os comandos disponíveis ou teste a proteção anti-XSS clicando em <span class="text-emerald-400 font-semibold">'test-xss'</span>.
+          </div>
+        </div>
+
+        <!-- Linha de Input -->
+        <form id="terminalForm" class="px-5 py-3.5 bg-[#0D0D13] border-t border-white/10 flex items-center gap-2 font-mono text-xs sm:text-sm">
+          <span class="text-violetGlow font-semibold shrink-0">leticia@cachyos</span>
+          <span class="text-zinc-500 shrink-0">~$</span>
+          <input
+            type="text"
+            id="terminalInput"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="digite um comando (ex: whoami)..."
+            class="w-full bg-transparent text-white focus:outline-none placeholder-zinc-600"
+          />
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) RODAPÉ EM BLOCO ROXO VIBRANTE COM FORMULÁRIO WEB3FORMS REAL -->
+  <footer id="contato" class="bg-violetFooter text-obsidian pt-20 pb-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-obsidian/15">
+
+        <!-- Coluna Esquerda: Chamada e Links Sociais -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-obsidian/10 text-obsidian font-mono text-xs font-semibold uppercase tracking-widest">
+            Vamos Construir Juntos
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-obsidian leading-tight">
+            Pronta para novos desafios em Back-end, Cloud e DevSecOps.
+          </h2>
+          <p class="text-sm text-obsidian/80 leading-relaxed font-medium">
+            Aberta para oportunidades de estágio em desenvolvimento back-end/DevSecOps em Belém ou remoto, projetos open-source e pesquisa aplicada.
+          </p>
+
+          <!-- Links Reais GitHub & LinkedIn -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://github.com/leticiaqueiroz187" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-obsidian text-white font-semibold text-xs uppercase tracking-wider hover:bg-zinc-900 transition-all shadow-lg">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub (@leticiaqueiroz187)
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white/90 text-obsidian font-semibold text-xs uppercase tracking-wider hover:bg-white transition-all shadow-md">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Formulário de Contato Integrado ao Web3Forms -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="bg-obsidian p-6 sm:p-8 rounded-2xl text-white shadow-2xl space-y-4">
+            <input type="hidden" name="access_key" value="52e2b29c-be3a-411e-889d-6904f8d0a88a">
+            <input type="hidden" name="subject" value="Novo contato pelo Portfólio - LETÍCIA.DEV">
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
+
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-2">
+              <span class="font-display font-bold text-lg">Enviar Mensagem Direta</span>
+              <span class="text-xs font-mono text-violetGlow">Envio direto para e-mail</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="senderName" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Nome</label>
+                <input type="text" id="senderName" name="name" required placeholder="Seu nome ou empresa" class="w-full px-4 py-3 rounded-lg bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-violetGlow transition-colors">
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">E-mail</label>
+                <input type="email" id="senderEmail" name="email" required placeholder="voce@dominio.com" class="w-full px-4 py-3 rounded-lg bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-violetGlow transition-colors">
+              </div>
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Mensagem</label>
+              <textarea id="senderMessage" name="message" rows="3" required placeholder="Conte sobre sua vaga de estágio, projeto ou ideia..." class="w-full px-4 py-3 rounded-lg bg-surface border border-white/10 text-sm text-white focus:outline-none focus:border-violetGlow transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <button type="submit" id="submitContactBtn" class="px-7 py-3.5 rounded-lg bg-violetMain hover:bg-violetGlow disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-widest transition-all shadow-lg shadow-violetMain/30">
+                Disparar Mensagem
+              </button>
+              <div id="formFeedback" class="hidden text-xs font-mono"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-semibold text-obsidian/85">
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <p>© 2026 Letícia de Aguiar Queiroz. Todos os direitos reservados.</p>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-obsidian text-violetGlow font-mono text-[10px] tracking-wider shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Security Hardened: CSP • Anti-XSS • Gitleaks & Trivy
+          </span>
+        </div>
+        <div class="flex items-center gap-6 uppercase tracking-wider font-mono text-[11px]">
+          <a href="#sobre" class="hover:underline">Sobre</a>
+          <a href="#projetos" class="hover:underline">Projetos</a>
+          <a href="#stack" class="hover:underline">Stack</a>
+          <a href="#pesquisa" class="hover:underline">Journal</a>
+          <a href="#terminal" class="hover:underline">Terminal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL INTERATIVO DE ARQUITETURA / ARTIGO -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="bg-surface border border-white/15 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button onclick="closeModal()" aria-label="Fechar Modal" class="absolute top-5 right-5 p-2 rounded-lg bg-obsidian border border-white/10 text-zinc-400 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="modalContent" class="space-y-5">
+        <!-- Conteúdo dinâmico injetado via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS INTERATIVOS -->
+  <script>
+    // 1. Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fecha menu mobile ao clicar em link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Dados Reais das Tecnologias (Stack Interativa)
+    const techItems = [
+      { name: 'Java 21', category: 'backend', tag: 'Back-end • LTS', desc: 'Desenvolvimento orientado a objetos, Records, Pattern Matching e APIs corporativas.' },
+      { name: 'Spring Boot', category: 'backend', tag: 'Back-end • Framework', desc: 'APIs RESTful robustas, injeção de dependências, JPA e validação de contratos.' },
+      { name: 'Spring Security', category: 'devsecops', tag: 'Segurança • JWT & RBAC', desc: 'Autenticação stateless com tokens JWT, filtros de segurança e controle de acesso (RBAC).' },
+      { name: 'Python', category: 'backend', tag: 'Back-end • Dados', desc: 'Automação operacional, scripts de infraestrutura, análise de logs e dados.' },
+      { name: 'Ruff', category: 'devsecops', tag: 'DevSecOps • Linter', desc: 'Linting e formatação ultrarrápida garantindo qualidade e padronização de código Python.' },
+      { name: 'Node.js', category: 'backend', tag: 'Back-end • Runtime', desc: 'Serviços assíncronos e integração com nós blockchain e indexadores.' },
+      { name: 'Fastify', category: 'backend', tag: 'Back-end • Alta Vazão', desc: 'Framework web de baixa sobrecarga com validação de schemas e performance.' },
+      { name: 'Zod', category: 'backend', tag: 'Back-end • Validação', desc: 'Validação estrita de contratos e schemas TypeScript/JavaScript em tempo de execução.' },
+      { name: 'PostgreSQL 16', category: 'backend', tag: 'Banco de Dados', desc: 'Modelagem relacional, integridade transacional, índices e consultas otimizadas.' },
+      { name: 'Supabase (RLS)', category: 'cloud', tag: 'Cloud • BaaS & Auth', desc: 'Autenticação OAuth, políticas de Row-Level Security (RLS) e banco gerenciado.' },
+      { name: 'Docker', category: 'devsecops', tag: 'Containers • Compose', desc: 'Multi-stage builds enxutos, Docker Compose e isolamento de serviços.' },
+      { name: 'GitHub Actions', category: 'devsecops', tag: 'CI/CD • Automação', desc: 'Pipelines automatizadas de build, testes e verificações contínuas.' },
+      { name: 'Trivy', category: 'devsecops', tag: 'DevSecOps • Scanner', desc: 'Análise de vulnerabilidades (CVEs) em imagens de contêiner, dependências e IaC.' },
+      { name: 'Gitleaks', category: 'devsecops', tag: 'DevSecOps • Secret Scan', desc: 'Varredura automática do histórico Git para prevenir vazamento de tokens e chaves.' },
+      { name: 'Linux (CachyOS)', category: 'cloud', tag: 'OS • Administração', desc: 'Ambiente diário Arch/CachyOS, gerenciamento de processos, permissões e redes.' },
+      { name: 'Shell Script', category: 'devsecops', tag: 'Automação • Bash/Zsh', desc: 'Scripts de backup automatizado (backup.sh), rotinas de manutenção e CLI.' },
+      { name: 'Hyperledger Besu', category: 'cloud', tag: 'Blockchain • Infra', desc: 'Nós validadores Ethereum permissionados, consenso QBFT e redes acadêmicas.' },
+      { name: 'Grafana', category: 'cloud', tag: 'Observabilidade', desc: 'Dashboards de métricas em tempo real e monitoramento de infraestrutura distribuída.' },
+      { name: 'Git / GitHub', category: 'devsecops', tag: 'Versionamento • Gestão', desc: 'Versionamento semântico, GitHub Projects (Kanban) e documentação técnica.' },
+      { name: 'HTML5 / CSS3 / JS', category: 'frontend', tag: 'Front-end • Web', desc: 'Interfaces responsivas, seguras contra XSS e integração limpa com APIs REST.' }
+    ];
+
+    const techGrid = document.getElementById('techGrid');
+    const filterButtons = document.querySelectorAll('.stack-filter');
+
+    function renderTechStack(filter = 'all') {
+      techGrid.innerHTML = '';
+      const filtered = filter === 'all' ? techItems : techItems.filter(item => item.category === filter);
+
+      filtered.forEach(tech => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-xl bg-obsidian border border-white/10 hover:border-violetGlow/50 transition-all duration-300 flex flex-col justify-between group';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-display font-bold text-base text-white group-hover:text-violetGlow transition-colors">${tech.name}</span>
+              <span class="w-2 h-2 rounded-full bg-violetGlow/60 group-hover:bg-violetGlow"></span>
+            </div>
+            <span class="inline-block text-[10px] font-mono uppercase tracking-wider text-violetGlow bg-violetMain/10 px-2 py-0.5 rounded mb-3">
+              ${tech.tag}
+            </span>
+            <p class="text-xs text-zinc-400 leading-relaxed">${tech.desc}</p>
+          </div>
+        `;
+        techGrid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-violetMain', 'text-white');
+          b.classList.add('bg-surface', 'text-zinc-400');
+        });
+        btn.classList.remove('bg-surface', 'text-zinc-400');
+        btn.classList.add('bg-violetMain', 'text-white');
+        renderTechStack(btn.getAttribute('data-filter'));
+      });
+    });
+
+    renderTechStack('all');
+
+    // 3. Dados dos Modais de Projetos e Artigos
+    const modalDatabase = {
+      wydencoin: {
+        badge: 'Blockchain & Infraestrutura Distribuída',
+        title: 'WydenCoin — Rede Blockchain Acadêmica',
+        summary: 'Arquitetura & Contribuição: Atuação nas frentes de Back-end e Infraestrutura da rede blockchain acadêmica WydenCoin. Implementação e manutenção de serviços em Node.js integrados ao nó Hyperledger Besu e Indexer, além de suporte ao ambiente conteinerizado (wydencoin/infra) com monitoramento via Grafana e exposição segura com Cloudflared.',
+        architecture: [
+          'Correção de dependências e build no portal-aluno para integração estável com os serviços da rede.',
+          'Arquitetura de comunicação entre API Node.js, Indexer e o ledger distribuído Hyperledger Besu.',
+          'Suporte ao ambiente conteinerizado (wydencoin/infra) com observabilidade via Grafana e túneis Cloudflared.',
+          'Apresentação técnica e documentação da arquitetura back-end da plataforma.'
+        ],
+        stack: ['Hyperledger Besu', 'Node.js', 'Grafana', 'Docker', 'Cloudflared'],
+        repo: 'https://github.com/leticiaqueiroz187'
+      },
+      gestao: {
+        badge: 'Java 21 • Spring Boot & Esteira DevSecOps',
+        title: 'Gestão Comercial API — Bebidas & Produtos de Limpeza',
+        summary: 'Arquitetura & Regras de Negócio: API REST desenvolvida em Java 21 e Spring Boot para controle de estoque e vendas de lojas de bebidas e produtos de limpeza, modelando fracionamento de unidades, fardos e galões de 5L com integridade transacional no PostgreSQL 16.',
+        architecture: [
+          'Autenticação stateless com Spring Security e tokens JWT, com controle de acesso baseado em papéis (RBAC).',
+          'Modelagem de regras de fracionamento (unidades, fardos e galões de 5L) com consistência transacional no PostgreSQL 16.',
+          'Ambiente isolado e reproduzível via docker-compose para API e banco de dados.',
+          'Pipeline automatizada no GitHub Actions com análise de vulnerabilidades de contêiner e dependências usando Trivy.'
+        ],
+        stack: ['Java 21', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL 16', 'Docker', 'GitHub Actions', 'Trivy'],
+        repo: 'https://github.com/leticiaqueiroz187'
+      },
+      doceencanto: {
+        badge: 'Sistema Full-Stack & Engenharia de Software',
+        title: 'Doce Encanto — Engenharia de Software & Full-Stack',
+        summary: 'Arquitetura & Documentação: Aplicação web full-stack desenvolvida com foco em boas práticas de engenharia de software. Todo o ciclo de vida foi estruturado com quadros Kanban no GitHub Projects e documentação técnica completa em /docs, incluindo diagramas de classes e de sequência em UML.',
+        architecture: [
+          'Organização modular do código-fonte seguindo separação clara de responsabilidades.',
+          'Documentação técnica completa em /docs contendo diagramas de classes e de sequência em UML.',
+          'Gestão ágil do ciclo de desenvolvimento com quadros Kanban no GitHub Projects.',
+          'Versionamento semântico via Git/GitHub (leticiaqueiroz187) e rastreabilidade completa entre requisitos e entregas.'
+        ],
+        stack: ['Full-Stack Web', 'Modelagem UML', 'Kanban', 'Git/GitHub', 'Documentação Técnica'],
+        repo: 'https://github.com/leticiaqueiroz187'
+      },
+      labpython: {
+        badge: 'Automação Linux, Dados & DevSecOps',
+        title: 'Lab Python & Automação Linux (CachyOS)',
+        summary: 'Arquitetura & Prática: Conjunto de ferramentas e scripts voltados à automação de rotinas de infraestrutura e análise de dados em ambientes Linux. Inclui rotinas de backup automatizado (backup.sh), padronização de código Python com Ruff e fundamentos de análise de logs e segurança operacional.',
+        architecture: [
+          'Rotinas de backup automatizado (backup.sh) e manipulação de permissões e processos em sistemas Arch/CachyOS.',
+          'Padronização estrita e linting de código Python utilizando Ruff.',
+          'Integração com bancos PostgreSQL/Supabase aplicando políticas de Row-Level Security (RLS).',
+          'Fundamentos de análise de logs, segurança operacional e preparação de pipelines de dados.'
+        ],
+        stack: ['Python', 'Ruff', 'Shell Script', 'Linux (CachyOS)', 'PostgreSQL / Supabase'],
+        repo: 'https://github.com/leticiaqueiroz187'
+      },
+      letramento: {
+        badge: 'Projeto LTD • Extensão & Pesquisa Aplicada',
+        title: 'Letramento Digital na Prática (Projeto LTD)',
+        summary: 'Contexto: Pesquisa aplicada vinculada ao projeto LTD, ministrando aulas práticas de introdução à computação com estações individuais e exercícios dirigidos ao final de cada módulo.',
+        architecture: [
+          'Abordagem Científica: Análise do impacto de metodologias práticas em laboratório no desenvolvimento da autonomia digital de estudantes iniciantes.',
+          'Condução de oficinas com estações individuais e listas de exercícios dirigidos ao encerramento de cada módulo.',
+          'Produção científica estruturada e formatada em LaTeX (Overleaf) seguindo os padrões da Sociedade Brasileira de Computação (sbc.bst).'
+        ],
+        stack: ['Projeto LTD', 'LaTeX (SBC)', 'Inclusão Digital', 'Metodologia Prática'],
+        repo: 'https://github.com/leticiaqueiroz187'
+      },
+      ic: {
+        badge: 'PIBIC/PIBICIT • Iniciação Científica',
+        title: 'Arquiteturas Descentralizadas & Segurança (PIBIC/PIBICIT)',
+        summary: 'Contexto: Pesquisa desenvolvida no programa de iniciação científica (PIBIC/PIBICIT), explorando modelos de integridade, rastreabilidade e resiliência em sistemas distribuídos.',
+        architecture: [
+          'Abordagem Científica: Estudo comparativo de arquiteturas de redes permissionadas (como Hyperledger Besu) aplicadas ao ambiente acadêmico.',
+          'Aplicação de práticas de segurança desde o design (Security by Design) para proteção de nós e transações.',
+          'Foco em reprodutibilidade experimental e análise de integridade de registros distribuídos.'
+        ],
+        stack: ['PIBIC/PIBICIT', 'Hyperledger Besu', 'Security by Design', 'Sistemas Distribuídos'],
+        repo: 'https://github.com/leticiaqueiroz187'
+      }
+    };
+
+    const detailModal = document.getElementById('detailModal');
+    const modalContent = document.getElementById('modalContent');
+
+    function openProjectModal(key) {
+      const item = modalDatabase[key];
+      if (!item) return;
+
+      modalContent.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-violetMain/20 text-violetGlow border border-violetGlow/30">
+          ${item.badge}
+        </span>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-white pr-8">${item.title}</h3>
+        <p class="text-sm text-zinc-300 leading-relaxed">${item.summary}</p>
+
+        <div class="p-4 rounded-xl bg-obsidian border border-white/10 space-y-3">
+          <h4 class="text-xs font-mono uppercase tracking-widest text-violetGlow">Destaques Técnicos & Implementação</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-300">
+            ${item.architecture.map(point => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-violetGlow mt-0.5">▹</span>
+                <span>${point}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          ${item.stack.map(tech => `<span class="px-3 py-1 rounded-md bg-obsidian border border-white/10 text-xs font-mono text-zinc-300">${tech}</span>`).join('')}
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+          <a href="${item.repo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-violetMain hover:bg-violetGlow text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+            Acessar no GitHub ↗
+          </a>
+          <button onclick="closeModal()" class="text-xs font-mono text-zinc-400 hover:text-white">Fechar [ESC]</button>
+        </div>
+      `;
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    }
+
+    function openArticleModal(key) {
+      openProjectModal(key);
+    }
+
+    function closeModal() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+    }
+
+    // Fechar modal ao clicar fora ou pressionar ESC
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // 4. Terminal Interativo CachyOS / Bash (100% Anti-XSS com createElement + textContent)
+    const terminalForm = document.getElementById('terminalForm');
+    const terminalInput = document.getElementById('terminalInput');
+    const terminalOutput = document.getElementById('terminalOutput');
+
+    const COMMANDS = {
+      help: [
+        'Comandos disponíveis no shell:',
+        '  whoami    — Perfil profissional, graduação e foco de carreira',
+        '  stack     — Linguagens, frameworks, DevSecOps e Cloud',
+        '  projects  — Principais sistemas e arquiteturas desenvolvidas',
+        '  security  — Camadas de defesa aplicadas neste portfólio',
+        '  neofetch  — Especificações do ambiente Linux (CachyOS)',
+        '  contact   — Links diretos para GitHub e formulário',
+        '  clear     — Limpa o histórico do terminal'
+      ],
+      whoami: [
+        'Letícia de Aguiar Queiroz (@leticiaqueiroz187)',
+        'Graduanda em Análise e Desenvolvimento de Sistemas (ADS — 3º Semestre) na Faci Wyden (Belém/PA).',
+        'Foco: Back-end (Java 21 / Spring Boot, Python, Node.js), Containers Docker, DevSecOps (Trivy, Gitleaks, GitHub Actions) e Cloud.',
+        'Pesquisa & Extensão: Iniciação Científica (PIBIC/PIBICIT) em redes permissionadas e Projeto LTD (Letramento Digital).'
+      ],
+      stack: [
+        '[Back-end]    Java 21, Spring Boot, Spring Security, JWT, Python, Node.js, Fastify, Zod, PostgreSQL 16',
+        '[DevSecOps]   Docker, GitHub Actions, Trivy, Gitleaks, Ruff, Shell Script (backup.sh), Git/GitHub',
+        '[Cloud/Infra] Linux (CachyOS x86_64), Hyperledger Besu, Grafana, Cloudflared, Supabase (RLS)',
+        '[Front-end]   HTML5, CSS3, JavaScript (DOM seguro)'
+      ],
+      projects: [
+        '1. WydenCoin — Rede blockchain acadêmica com Hyperledger Besu, Node.js, Grafana, Docker e Cloudflared.',
+        '2. Gestão Comercial API — API Java 21 / Spring Boot com Spring Security, JWT, RBAC, PostgreSQL 16 e scan Trivy no CI/CD.',
+        '3. Doce Encanto — Sistema Full-Stack Web documentado com diagramas UML (/docs) e Kanban.',
+        '4. Lab Python & Linux — Automação com backup.sh, Ruff, análise de logs e Supabase RLS.'
+      ],
+      security: [
+        '[OK] Content-Security-Policy (CSP) restritiva ativa no <head>',
+        '[OK] Referrer-Policy: strict-origin-when-cross-origin',
+        '[OK] Terminal Interativo blindado contra XSS (DOM via textContent, zero innerHTML)',
+        '[OK] Formulário Web3Forms com Honeypot (botcheck) + Allowed Domains',
+        '[OK] Esteira GitHub Actions preparada para Gitleaks & Trivy'
+      ],
+      neofetch: [
+        '   .---.      leticia@cachyos',
+        '  /     \\     ---------------',
+        '  | (O) |     OS: CachyOS Linux x86_64',
+        '  \\     /     Shell: zsh 5.9',
+        '   \'---\'      Graduação: ADS 3º Semestre (Faci Wyden • Belém/PA)',
+        '              Stack Core: Java 21 • Spring Boot • Python • Docker',
+        '              GitHub: https://github.com/leticiaqueiroz187'
+      ],
+      contact: [
+        'GitHub: https://github.com/leticiaqueiroz187',
+        'E-mail direto: utilize o formulário funcional integrado com Web3Forms na seção #contato.'
+      ]
+    };
+
+    function appendTerminalLine(prefix, text, variant = 'default') {
+      const line = document.createElement('div');
+      line.className = 'font-mono text-xs sm:text-sm leading-relaxed break-words whitespace-pre-wrap';
+
+      if (prefix) {
+        const promptSpan = document.createElement('span');
+        promptSpan.className = 'text-violetGlow font-semibold';
+        promptSpan.textContent = prefix + ' ';
+        line.appendChild(promptSpan);
+      }
+
+      const contentSpan = document.createElement('span');
+      if (variant === 'command') {
+        contentSpan.className = 'text-white';
+      } else if (variant === 'error') {
+        contentSpan.className = 'text-rose-400';
+      } else if (variant === 'highlight') {
+        contentSpan.className = 'text-emerald-400';
+      } else {
+        contentSpan.className = 'text-zinc-300';
+      }
+
+      // textContent neutraliza automaticamente qualquer tentativa de injeção HTML/XSS
+      contentSpan.textContent = text;
+      line.appendChild(contentSpan);
+
+      terminalOutput.appendChild(line);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function executeTerminalCommand(rawCmd) {
+      const cleanInput = rawCmd.trim();
+      if (!cleanInput) return;
+
+      appendTerminalLine('leticia@cachyos ~$', cleanInput, 'command');
+
+      const cmd = cleanInput.toLowerCase();
+      if (cmd === 'clear') {
+        terminalOutput.textContent = '';
+        return;
+      }
+
+      if (Object.prototype.hasOwnProperty.call(COMMANDS, cmd)) {
+        COMMANDS[cmd].forEach((outputLine, idx) => {
+          const style = cmd === 'security' ? 'highlight' : (idx === 0 && cmd === 'help' ? 'highlight' : 'default');
+          appendTerminalLine('', outputLine, style);
+        });
+      } else {
+        appendTerminalLine(
+          '',
+          `zsh: comando não encontrado: ${cleanInput} — entrada renderizada com segurança via textContent (XSS bloqueado). Digite 'help'.`,
+          'error'
+        );
+      }
+    }
+
+    function runQuickCommand(cmd) {
+      executeTerminalCommand(cmd);
+      terminalInput.focus();
+    }
+
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      executeTerminalCommand(terminalInput.value);
+      terminalInput.value = '';
+    });
+
+    // 5. Formulário de Contato Funcional via Web3Forms (Fetch POST)
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+    const submitContactBtn = document.getElementById('submitContactBtn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const originalBtnText = submitContactBtn.textContent;
+      submitContactBtn.disabled = true;
+      submitContactBtn.textContent = 'Enviando...';
+
+      formFeedback.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+      formFeedback.classList.add('text-zinc-300');
+      formFeedback.textContent = 'Enviando...';
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          formFeedback.classList.remove('text-zinc-300', 'text-rose-400');
+          formFeedback.classList.add('text-emerald-400');
+          formFeedback.textContent = '✓ Mensagem enviada com sucesso para o e-mail da Letícia!';
+          contactForm.reset();
+        } else {
+          throw new Error(result.message || 'Falha no envio da mensagem.');
+        }
+      } catch (error) {
+        formFeedback.classList.remove('text-zinc-300', 'text-emerald-400');
+        formFeedback.classList.add('text-rose-400');
+        formFeedback.textContent = '✕ Não foi possível enviar agora. Verifique sua conexão ou tente pelo GitHub.';
+      } finally {
+        submitContactBtn.disabled = false;
+        submitContactBtn.textContent = originalBtnText;
+
+        setTimeout(() => {
+          formFeedback.classList.add('hidden');
+        }, 7000);
+      }
+    });
+  </script>
+</body>
+</html>
